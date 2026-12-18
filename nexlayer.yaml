@@ -1,0 +1,12 @@
+application:
+  name: ax-contact-form
+  pods:
+    - name: web
+      image: "registry.nexlayer.io/user_01kdnssb5ktgqr1mawtnz48s00/ax-contact-form:1a287525f17"
+      path: /
+      servicePorts:
+        - 3000
+      vars:
+        NODE_ENV: production
+        PORT: "3000"
+        HOSTNAME: "0.0.0.0"
