@@ -1,0 +1,79 @@
+:root {
+  --bg: #f4f5f8;
+  --card: #ffffff;
+  --text: #16181d;
+  --muted: #646b78;
+  --line: #d7dbe3;
+  --accent: #4f46e5;
+  --accent-dark: #4338ca;
+  --error: #c62828;
+  --ok-bg: #e8f6ee;
+  --ok-text: #17663a;
+  --err-bg: #fdecec;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+.page { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px; }
+.card {
+  width: 100%; max-width: 620px; background: var(--card);
+  border-radius: 16px; padding: 40px 36px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 32px rgba(16, 24, 40, 0.08);
+}
+h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: -0.01em; }
+.lead { margin: 0 0 28px; color: var(--muted); line-height: 1.5; }
+.form { display: grid; gap: 18px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } .card { padding: 28px 20px; } }
+
+/* Floating labels: the label sits inside the field and moves up on focus or when filled. */
+.field { position: relative; }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: var(--text); background: #fff;
+  border: 1.5px solid var(--line); border-radius: var(--radius);
+  padding: 22px 14px 8px; outline: none; resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field textarea { min-height: 140px; }
+.field label {
+  position: absolute; left: 14px; top: 16px; color: var(--muted);
+  pointer-events: none; transform-origin: left top;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+.field input:focus + label, .field textarea:focus + label,
+.field input:not(:placeholder-shown) + label, .field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-9px) scale(0.78); color: var(--accent);
+}
+.field.invalid input, .field.invalid textarea { border-color: var(--error); }
+.field.invalid input:focus, .field.invalid textarea:focus { box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15); }
+.field.invalid label { color: var(--error); }
+.error { margin: 6px 2px 0; font-size: 0.85rem; color: var(--error); }
+.counter { margin-top: -10px; text-align: right; font-size: 0.8rem; color: var(--muted); }
+
+.submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: inherit; font-weight: 600; color: #fff; background: var(--accent);
+  border: 0; border-radius: var(--radius); padding: 14px 20px; cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+.submit:hover:not(:disabled) { background: var(--accent-dark); }
+.submit:active:not(:disabled) { transform: translateY(1px); }
+.submit:disabled { opacity: 0.75; cursor: progress; }
+.submit:focus-visible { outline: 3px solid rgba(79, 70, 229, 0.4); outline-offset: 2px; }
+.spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.banner { margin: 0; padding: 12px 14px; border-radius: var(--radius); font-size: 0.95rem; }
+.banner.success { background: var(--ok-bg); color: var(--ok-text); }
+.banner.error { background: var(--err-bg); color: var(--error); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
